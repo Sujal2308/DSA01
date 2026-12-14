@@ -1,0 +1,18 @@
+// Problem link : https://leetcode.com/problems/path-sum/
+//package Trees;
+//
+//public class PathSum {
+//    public static void main(String[] args){
+//
+//    }
+//    public boolean pathSum(TreeNode n, int target){
+//        if(n==null){
+//            return false;
+//        }
+//        if(n.left==null && n.right==null){
+//            return target-n.val == 0;
+//        }
+//        return pathSum(n.left,target-n.val) || pathSum(n.right,target-n.val);
+//
+//    }
+//}

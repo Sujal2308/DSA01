@@ -4,7 +4,7 @@ My **Data Structures & Algorithms practice repository**, focused on solving prob
 
 ### 📚 Topics
 
-* Arrays
+* Array
 * Strings
 * Linked Lists
 * Stack & Queue
