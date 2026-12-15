@@ -1,0 +1,21 @@
+// https://leetcode.com/problems/binary-tree-maximum-path-sum/
+class Solution {
+    public int maxPathSum(TreeNode root) {
+        int[] maxi = new int[1];
+        maxi[0] = Integer.MIN_VALUE;
+        maxSum(root,maxi);
+        return maxi[0];
+    }
+
+    public int maxSum(TreeNode n, int[] maxi){
+        if(n==null){
+            return 0;
+        }
+
+        int lh = Math.max(0,maxSum(n.left,maxi));
+        int rh = Math.max(0,maxSum(n.right, maxi));
+        maxi[0] = Math.max(maxi[0],lh+rh+n.val);
+
+        return n.val+Math.max(lh,rh);
+    }
+}
