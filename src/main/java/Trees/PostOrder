@@ -1,0 +1,18 @@
+// https://leetcode.com/problems/binary-tree-postorder-traversal/
+class Solution {
+    public List<Integer> postorderTraversal(TreeNode root) {
+          List<Integer> res = new ArrayList<>();
+        postOrder(res,root);
+        return res;
+    }
+
+    public void postOrder(List<Integer> ans, TreeNode n){
+        if(n == null){
+            return;
+        }
+
+        postOrder(ans,n.left);
+        postOrder(ans,n.right);
+        ans.add(n.val);
+    }
+    }
