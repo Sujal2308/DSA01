@@ -1,0 +1,29 @@
+// https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/
+
+class Solution {
+    public TreeNode bstFromPreorder(int[] preorder) {
+        if(preorder.length==0) return null;
+        TreeNode root = new TreeNode(preorder[0]);
+        for(int i = 1; i<preorder.length; i++){
+            BST(preorder[i],root);
+        }
+        return root;
+    }
+    public void BST(int el, TreeNode root){
+        int val = root.val;
+        if(el>val){
+
+            if(root.right!=null) BST(el,root.right);
+
+            else root.right = new TreeNode(el);
+        }
+
+        if(el<val){
+
+            if(root.left!=null) BST(el,root.left);
+
+            else root.left = new TreeNode(el);
+
+        }
+    }
+}
