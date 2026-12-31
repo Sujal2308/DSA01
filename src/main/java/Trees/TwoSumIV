@@ -1,0 +1,27 @@
+// https://leetcode.com/problems/two-sum-iv-input-is-a-bst/
+// way 1 : use hashmap
+// way 2 : use inorder prop to get sort array and apply 2 pointer
+class Solution {
+    public boolean findTarget(TreeNode root, int k) {
+        ArrayList<Integer> list = new ArrayList<>();
+        inorder(root,list);
+        int low =0;
+        int high = list.size()-1;
+
+        while(low<high){
+            int sum = list.get(low) + list.get(high);
+            if(sum>k) high--;
+            else if(sum<k) low++;
+            else return true;
+        }
+
+        return false;
+    }
+    public void inorder(TreeNode n, ArrayList<Integer> list){
+        if(n==null) return;
+
+        inorder(n.left,list);
+        list.add(n.val);
+        inorder(n.right,list);
+    }
+}
